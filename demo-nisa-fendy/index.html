@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -289,7 +288,7 @@ p {
   display:block;
   color:#a18e83;
   font-size:10px;
-  margin:3px 0 10px;
+  margin:5px 0 10px;
 }
 
 .guest-card p {
@@ -819,10 +818,11 @@ function loadGuestbook() {
       name.textContent = message.nama;
 
       const date = document.createElement("small");
-      date.textContent = message.waktu || "";
+      date.className = "guest-date";
+      date.textContent = message.waktu || "Tanggal tidak tersedia";
 
       const greeting = document.createElement("p");
-      greeting.textContent = message.ucapan;
+      greeting.textContent = message.ucapan || "";
 
       card.append(name, date, greeting);
       guestbookList.appendChild(card);
